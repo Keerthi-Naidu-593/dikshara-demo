@@ -7,80 +7,90 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 <style>
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui;background:#008080;color:#fff;}
-a{text-decoration:none;color:inherit;}
-button{cursor:pointer;}
+/* ======== Global Style ======== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background: radial-gradient(circle at top left,#0a0f24,#01030a);color:#fff;min-height:100vh;overflow-x:hidden;}
+body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100%;
+background:url('https://www.transparenttextures.com/patterns/stardust.png');opacity:0.15;z-index:-1;}
+a{text-decoration:none;color:inherit;} button{cursor:pointer;} .hidden{display:none;}
+@keyframes fadeIn{from{opacity:0;transform:scale(0.98);}to{opacity:1;transform:scale(1);}}
 
-/* Login Page */
-#loginPage{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:20px;}
-#loginPage h1{font-size:28px;font-weight:bold;margin-bottom:20px;color:#80CBC4;}
-.login-box{background:#004d4d;padding:24px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.6);width:100%;max-width:400px;}
-.login-box input{width:100%;padding:10px;margin:10px 0;border-radius:8px;border:none;background:#003366;color:#fff;}
-.btn{padding:10px 16px;border:none;border-radius:8px;color:#fff;background:#00cccc;margin-top:10px;transition:0.3s;}
-.btn:hover{background:#66FFFF;}
-.secondary{background:#FF6F61;}
-.secondary:hover{background:#FF8F76;}
-.welcome{max-width:700px;margin-top:30px;text-align:center;line-height:1.5;}
+/* ======== Login Page ======== */
+#loginPage{display:flex;flex-direction:column;align-items:center;justify-content:center;
+text-align:center;padding:40px;min-height:100vh;animation:fadeIn 1s ease-in-out;}
+#loginPage h1{font-size:2rem;margin-bottom:20px;color:#00bcd4;}
+.login-box{background:rgba(255,255,255,0.1);padding:30px;border-radius:16px;
+box-shadow:0 0 20px rgba(255,255,255,0.1);backdrop-filter:blur(8px);width:90%;max-width:400px;}
+.login-box input{width:100%;padding:10px;margin:10px 0;border:none;border-radius:8px;
+background:rgba(255,255,255,0.15);color:#fff;}
+.btn{padding:10px 16px;border:none;border-radius:8px;background:#00bcd4;color:white;transition:0.3s;}
+.btn:hover{background:#0097a7;} .secondary{background:#ff6f61;} .secondary:hover{background:#ff8f76;}
+.welcome{max-width:700px;margin-top:30px;line-height:1.6;opacity:0.9;}
+
 .modules{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:20px;}
-.module-card{background:#004d4d;padding:16px;border-radius:10px;flex:1 1 250px;max-width:300px;transition:0.3s;}
-.module-card:hover{background:#006666;}
+.module-card{background:rgba(255,255,255,0.1);backdrop-filter:blur(6px);border-radius:12px;
+padding:18px;transition:0.3s;width:280px;}
+.module-card:hover{background:rgba(0,188,212,0.2);transform:translateY(-5px);}
 
-/* App Page */
-#appPage{display:grid;grid-template-columns:260px 1fr;gap:20px;min-height:100vh;padding:20px;}
-.sidebar{background:#003366;padding:18px;border-radius:14px;display:flex;flex-direction:column;position:relative;}
-.brand{font-size:22px;font-weight:bold;margin-bottom:16px;text-align:center;color:#00cccc;}
-.nav{display:flex;flex-direction:column;gap:8px;}
-.nav button{background:transparent;border:none;color:#cce6e6;text-align:left;padding:10px;border-radius:8px;font-weight:500;transition:0.2s;}
-.nav button.active{color:#fff;background:rgba(0,204,204,0.2);}
-.nav button:hover{background:rgba(0,204,204,0.1);}
-.main{padding:18px;border-radius:14px;background:#004d4d;overflow:auto;}
-.card{background:#003366;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,0.4);transition:0.3s;}
-.card:hover{background:#006666;}
-.tag{font-size:12px;background:#80CBC4;color:#003366;padding:2px 8px;border-radius:6px;margin-left:6px;}
-.logout{margin-top:auto;padding:10px;border-radius:8px;border:0;background:#FF6F61;color:white;transition:0.3s;}
-.logout:hover{background:#FF8F76;}
-.user-name{margin-bottom:15px;font-weight:bold;text-align:center;font-size:18px;color:#80CBC4;}
+/* ======== App Page ======== */
+#appPage{display:none;height:100vh;width:100vw;grid-template-columns:260px 1fr;animation:fadeIn 1s ease-in-out;}
+.sidebar{background:#0a0f24;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:20px;}
+.brand{font-size:1.6rem;font-weight:bold;margin-bottom:16px;text-align:center;color:#00bcd4;}
+.nav button{background:transparent;border:none;color:#cce6e6;text-align:left;padding:10px;border-radius:8px;font-weight:500;
+transition:0.3s;margin:3px 0;}
+.nav button.active,.nav button:hover{color:#00bcd4;background:rgba(0,188,212,0.15);}
+.user-name{text-align:center;font-size:1rem;font-weight:bold;margin:15px 0;color:#00eaff;}
+.logout{background:#00bcd4;color:#fff;border:none;border-radius:8px;padding:10px;margin-top:15px;transition:0.3s;}
+.logout:hover{background:#0097a7;}
+.main{background:rgba(255,255,255,0.05);backdrop-filter:blur(8px);border-radius:14px;
+padding:24px;overflow:auto;animation:fadeIn 0.8s ease-in-out;}
+.card{background:rgba(255,255,255,0.1);padding:16px;margin:12px 0;border-radius:12px;transition:0.3s;
+box-shadow:0 0 10px rgba(0,188,212,0.15);}
+.card:hover{background:rgba(0,188,212,0.15);transform:translateY(-3px);}
+.tag{font-size:12px;background:#00bcd4;color:#001f2b;padding:2px 8px;border-radius:6px;margin-left:6px;}
 
-/* Modal */
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);align-items:center;justify-content:center;z-index:1000;}
+/* ======== Modal ======== */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.7);align-items:center;justify-content:center;z-index:1000;}
 .modal.show{display:flex;}
-.modal-content{background:#004d4d;padding:20px;border-radius:12px;max-width:500px;width:100%;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.5);}
-table th, table td { text-align:left; font-size:14px; }
-table th { background:#009999; color:white; }
-
+.modal-content{background:rgba(10,15,36,0.9);color:white;padding:20px;border-radius:12px;max-width:500px;width:100%;
+text-align:center;box-shadow:0 0 20px rgba(0,188,212,0.4);}
+table th,table td{text-align:left;font-size:14px;} table th{background:#00bcd4;color:white;}
 </style>
 </head>
 <body>
 
 <!-- LOGIN PAGE -->
 <div id="loginPage">
-<h1>DIKSHARA — Initiation into knowledge and practical experience</h1>
-<div class="login-box">
-  <input type="email" id="email" placeholder="Email">
-  <input type="password" id="password" placeholder="Password">
-  <button class="btn" id="loginBtn">Login</button>
-</div>
-<div class="welcome">
-<p>Welcome to Dikshara, your one-stop platform for comprehensive education and professional development. We empower students, connect industry partners, and support faculty with innovative tools and resources. Join us in revolutionizing the way you learn, grow, and succeed in today’s dynamic world.</p>
-</div>
-<div class="modules">
-  <div class="module-card"><i class="fa-solid fa-user-graduate"></i> <strong>Student:</strong> AI Matchmaking, Micro-internships, Internship wallet & credits, Collaborative projects, Skill Readiness Hub</div>
-  <div class="module-card"><i class="fa-solid fa-chalkboard-user"></i> <strong>Faculty:</strong> Dashboards, Mentor feedback, Progress tracking, AI-driven reporting</div>
-  <div class="module-card"><i class="fa-solid fa-briefcase"></i> <strong>Industry:</strong> Verified tie-ups, Hackathon → Internship pipeline, Alumni-sourced projects</div>
-</div>
+  <h1>DIKSHARA — Initiation into Knowledge & Experience</h1>
+  <div class="login-box">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button class="btn" id="loginBtn">Login</button>
+  </div>
+  <div class="welcome">
+    <p>Welcome to Dikshara — a one-stop platform for students, faculty, and industry to collaborate through internships, mentorship, and skill readiness.</p>
+  </div>
+  <div class="modules">
+    <div class="module-card"><i class="fa-solid fa-user-graduate"></i> <strong>Student:</strong><br> Profile, AI Matchmaking, Micro-Internships, Wallet, Skill Hub, Logbook, Feedback</div>
+    <div class="module-card"><i class="fa-solid fa-chalkboard-user"></i> <strong>Faculty:</strong><br> Monitoring, Feedback, Report Generation, Skill Gap Analytics, Credit Management</div>
+    <div class="module-card"><i class="fa-solid fa-briefcase"></i> <strong>Industry:</strong><br> Post Internships, AI Talent Match, Performance Tracking, Partnerships, Blockchain Verification</div>
+  </div>
 </div>
 
 <!-- APP PAGE -->
-<div id="appPage" class="hidden">
-<aside class="sidebar">
-  <div class="brand"><i class="fa-solid fa-diamond"></i> DIKSHARA</div>
-  <div class="user-name" id="userName"></div>
-  <nav class="nav" id="navMenu"></nav>
-  <button class="logout" id="logoutBtn">Logout</button>
-</aside>
-<main class="main">
-  <section id="tabContent"></section>
-</main>
+<div id="appPage">
+  <aside class="sidebar">
+    <div>
+      <div class="brand"><i class="fa-solid fa-diamond"></i> DIKSHARA</div>
+      <div class="user-name" id="userName"></div>
+      <nav class="nav" id="navMenu"></nav>
+    </div>
+    <button class="logout" id="logoutBtn">Logout</button>
+  </aside>
+  <main class="main">
+    <section id="tabContent"></section>
+  </main>
 </div>
 
 <!-- MODAL -->
@@ -93,7 +103,6 @@ table th { background:#009999; color:white; }
 </div>
 
 <script>
-// Elements
 const loginBtn=document.getElementById('loginBtn');
 const emailInput=document.getElementById('email');
 const passwordInput=document.getElementById('password');
@@ -108,103 +117,88 @@ const modalBody=document.getElementById('modalBody');
 const closeModal=document.getElementById('closeModal');
 const userNameDisplay=document.getElementById('userName');
 
-// Modal handlers
 closeModal.onclick=()=>modal.classList.remove('show');
 function openModal(title,body){modalTitle.textContent=title;modalBody.textContent=body;modal.classList.add('show');}
 function bindModalButtons(){tabContent.querySelectorAll('[data-modal-title]').forEach(btn=>{btn.onclick=()=>openModal(btn.dataset.modalTitle,btn.dataset.modalBody);});}
 
-// STUDENT TABS
 const studentTabs=[
-  {id:'match', title:'AI Matchmaking', content:`<div id="matchList"></div>`},
-  {id:'wallet', title:'Internship Wallet & Credits', content:`<canvas id="creditChart"></canvas>`},
-  {id:'skill', title:'Skill Readiness Hub', content:`<div class="card"><i class="fa-solid fa-rocket"></i> Bootcamps, soft skills, gamified courses, earn credits.</div>`}
+  {id:'profile', title:'My Profile', content:`<div class="card"><button class="btn" data-modal-title="My Profile" data-modal-body="View and edit your skills, interests, and resume builder.">Open Profile</button></div>`},
+  {id:'match', title:'AI Internship Matchmaking', content:`<div id="matchList"></div>`},
+  {id:'micro', title:'Micro-Internships', content:`<div class="card"><button class="btn" data-modal-title="Micro-Internships" data-modal-body="Access short-term verified projects and earn instant credits.">View Projects</button></div>`},
+  {id:'skill', title:'Skill Readiness Hub', content:`<div class="card"><button class="btn" data-modal-title="Skill Hub" data-modal-body="Join bootcamps, take soft-skill quizzes, and get certified.">Explore Hub</button></div>`},
+  {id:'wallet', title:'Internship Wallet', content:`<canvas id="creditChart"></canvas>`},
+  {id:'logbook', title:'Logbook & Reports', content:`<div class="card"><button class="btn" data-modal-title="Internship Logbook" data-modal-body="Auto-generate NEP-aligned internship reports.">Generate Logbook</button></div>`},
+  {id:'feedback', title:'Feedback & Mentor Review', content:`<div class="card"><button class="btn" data-modal-title="Mentor Feedback" data-modal-body="View faculty and industry feedback with ratings.">View Feedback</button></div>`}
 ];
 
-// FACULTY TABS
 const facultyTabs=[
-  {id:'dashboard', title:'Dashboards', content:`<canvas id="progressChart"></canvas>`},
-  {id:'feedback', title:'Mentor Feedback', content:`<div class="card"><button class="btn" data-modal-title="Feedback" data-modal-body="Mentor feedback system demo">Open Feedback Form</button></div>`},
-  {id:'reports', title:'AI-driven Reporting', content:`<div class="card"><i class="fa-solid fa-file-lines"></i> AI-generated progress reports and analytics.</div>`}
+  {id:'monitor', title:'Student Monitoring Dashboard', content:`<canvas id="progressChart"></canvas>`},
+  {id:'feedback', title:'Mentor Feedback System', content:`<div class="card"><button class="btn" data-modal-title="Mentor Feedback" data-modal-body="Provide structured evaluation on intern performance.">Open Feedback</button></div>`},
+  {id:'reports', title:'Report Generation', content:`<div class="card"><button class="btn" data-modal-title="Report Generation" data-modal-body="Auto-generate and verify internship completion reports.">Generate Report</button></div>`},
+  {id:'analytics', title:'Skill Gap Analytics', content:`<div class="card"><button class="btn" data-modal-title="Skill Gap Analytics" data-modal-body="Identify student learning gaps and suggest relevant courses.">Run Analytics</button></div>`},
+  {id:'institution', title:'Institution Dashboard', content:`<div class="card"><button class="btn" data-modal-title="Institution Dashboard" data-modal-body="View department-level internships and tie-ups.">View Dashboard</button></div>`},
+  {id:'credits', title:'Credit Management', content:`<div class="card"><button class="btn" data-modal-title="Credit Management" data-modal-body="Approve or adjust student credits.">Manage Credits</button></div>`}
 ];
 
-// INDUSTRY TABS
 const industryTabs=[
-  {id:'tieups', title:'Verified Tie-ups', content:`<div class="card"><strong>PixelWave</strong> · Projects:3 · Alumni:Yes <span class="tag">Verified</span><button class="btn" data-modal-title="PixelWave" data-modal-body="View/verify projects.">Toggle Verify</button></div>
-<div class="card"><strong>DataForge</strong> · Projects:1 · Alumni:No <span class="tag">Pending</span><button class="btn" data-modal-title="DataForge" data-modal-body="View/verify projects.">Toggle Verify</button></div>
-<div class="card"><strong>NeuroLabs</strong> · Projects:5 · Alumni:Yes <span class="tag">Verified</span><button class="btn" data-modal-title="NeuroLabs" data-modal-body="View/verify projects.">Toggle Verify</button></div>`},
-  {id:'hackathon', title:'Hackathon → Internship Pipeline', content:`<div class="card"><strong>Upcoming Hackathons</strong> · Apply → Internship opportunities available.<br><button class="btn" data-modal-title="Hackathon Pipeline" data-modal-body="See all hackathon-to-internship opportunities.">View</button></div>`}
+  {id:'post', title:'Post Internship / Project', content:`<div class="card"><button class="btn" data-modal-title="Post Internship" data-modal-body="Create and verify internship listings or hackathons.">Post Now</button></div>`},
+  {id:'match', title:'AI Talent Match', content:`<div class="card"><button class="btn" data-modal-title="AI Talent Match" data-modal-body="Find suitable students using AI-based recommendations.">Find Talent</button></div>`},
+  {id:'track', title:'Track Intern Performance', content:`<div class="card"><button class="btn" data-modal-title="Performance Tracker" data-modal-body="View intern reports and give structured feedback.">Track Interns</button></div>`},
+  {id:'alumni', title:'Alumni Network Hub', content:`<div class="card"><button class="btn" data-modal-title="Alumni Hub" data-modal-body="Collaborate with alumni to source verified projects.">Open Hub</button></div>`},
+  {id:'partner', title:'Partnership Dashboard', content:`<div class="card"><button class="btn" data-modal-title="Partnership Dashboard" data-modal-body="Manage collaborations with colleges or faculty mentors.">View Partnerships</button></div>`},
+  {id:'verify', title:'Certificate Verification (Blockchain)', content:`<div class="card"><button class="btn" data-modal-title="Blockchain Verification" data-modal-body="Ensure authenticity of issued certificates via blockchain.">Verify Certificates</button></div>`}
 ];
 
-// Charts
 function loadCharts(){
-  if(document.getElementById('creditChart')) new Chart(document.getElementById('creditChart'),{type:'doughnut',data:{labels:['Earned','Pending'],datasets:[{data:[12,8],backgroundColor:['#00cccc','#003366']}]},options:{plugins:{legend:{labels:{color:'#fff'}}}}});
-  if(document.getElementById('progressChart')) new Chart(document.getElementById('progressChart'),{type:'bar',data:{labels:['Student A','Student B','Student C'],datasets:[{label:'Credits',data:[10,7,5],backgroundColor:'#00cccc'}]},options:{plugins:{legend:{labels:{color:'#fff'}}},scales:{x:{ticks:{color:'#fff'}},y:{ticks:{color:'#fff'}}}}});
+  if(document.getElementById('creditChart'))
+    new Chart(document.getElementById('creditChart'),{
+      type:'bar',
+      data:{
+        labels:['Earned','Pending'],
+        datasets:[{label:'Credits',data:[15,5],backgroundColor:['#00bcd4','#001f2b'],borderRadius:6}]
+      },
+      options:{
+        indexAxis:'y',
+        responsive:true,
+        maintainAspectRatio:false,
+        plugins:{legend:{display:false}},
+        scales:{
+          x:{ticks:{color:'#fff'}, grid:{display:false}},
+          y:{ticks:{color:'#fff'}, grid:{display:false}}
+        }
+      }
+    });
+
+  if(document.getElementById('progressChart'))
+    new Chart(document.getElementById('progressChart'),{type:'bar',
+      data:{labels:['A','B','C'],datasets:[{label:'Progress',data:[85,70,90],backgroundColor:'#00bcd4'}]},
+      options:{plugins:{legend:{labels:{color:'#fff'}}},scales:{x:{ticks:{color:'#fff'}},y:{ticks:{color:'#fff'}}}}});
 }
 
-// AI-Powered Student Matchmaking
 function renderMatchmaking(){
   const internships=[
-    {title:'Frontend Intern', company:'PixelWave', skills:'JS, React', credits:2, match:90, verified:true, description:'Work on UI components and dashboards.'},
-    {title:'Data Engineering Intern', company:'DataForge', skills:'Python, SQL', credits:3, match:30, verified:false, description:'Build ETL pipelines.'},
-    {title:'AI Research Intern', company:'NeuroLabs', skills:'Python, ML', credits:4, match:50, verified:true, description:'Prototype models and experiments.'}
+    {title:'Frontend Intern',company:'PixelWave',skills:'React',match:90,description:'Work on UI dashboards.'},
+    {title:'Data Intern',company:'DataForge',skills:'Python, SQL',match:75,description:'Handle real data ETL pipelines.'}
   ];
   const container=document.getElementById('matchList');
   container.innerHTML='';
-  // Add AI Matchmaking Data Explanation Table
-const tableSection = document.createElement('div');
-tableSection.className = 'card';
-tableSection.innerHTML = `
-  <h3>AI Matchmaking Data Sources</h3>
-  <table style="width:100%;border-collapse:collapse;margin-top:10px;color:white;">
-    <tr style="background:#006666;">
-      <th style="padding:8px;border:1px solid #009999;">Source</th>
-      <th style="padding:8px;border:1px solid #009999;">Data Collected</th>
-      <th style="padding:8px;border:1px solid #009999;">Example</th>
-    </tr>
-    <tr>
-      <td style="padding:8px;border:1px solid #009999;">🎓 Student Profile</td>
-      <td style="padding:8px;border:1px solid #009999;">Skills, resume keywords, GPA, completed bootcamps, interests</td>
-      <td style="padding:8px;border:1px solid #009999;">{skills: ["Python", "React", "ML"], GPA: 8.5}</td>
-    </tr>
-    <tr>
-      <td style="padding:8px;border:1px solid #009999;">🏢 Industry Portal</td>
-      <td style="padding:8px;border:1px solid #009999;">Internship/project descriptions, required skills, difficulty, duration, credits</td>
-      <td style="padding:8px;border:1px solid #009999;">{title: "Frontend Intern", skills: ["React", "CSS"]}</td>
-    </tr>
-    <tr>
-      <td style="padding:8px;border:1px solid #009999;">👩‍🏫 Faculty Feedback</td>
-      <td style="padding:8px;border:1px solid #009999;">Soft-skill rating, mentorship logs, progress reports</td>
-      <td style="padding:8px;border:1px solid #009999;">Communication: 4/5</td>
-    </tr>
-    <tr>
-      <td style="padding:8px;border:1px solid #009999;">📚 Skill Readiness Hub</td>
-      <td style="padding:8px;border:1px solid #009999;">Completed bootcamps, badges, gamified progress</td>
-      <td style="padding:8px;border:1px solid #009999;">AI Bootcamp → 80% complete</td>
-    </tr>
-  </table>
-`;
-container.appendChild(tableSection);
-
   internships.forEach(i=>{
     const card=document.createElement('div');
     card.className='card';
-    card.innerHTML=`<strong>${i.title}</strong> ${i.verified?'<span class="tag">Verified</span>':''}<br>
-                     ${i.company} · ${i.skills}<br>
-                     Credits: ${i.credits} · Match: ${i.match}%<br>
-                     <button class="btn" data-modal-title="${i.title}" data-modal-body="${i.description}">View / Apply</button>`;
+    card.innerHTML=`<strong>${i.title}</strong> · ${i.company}<br>Skills:${i.skills} | Match:${i.match}%<br>
+    <button class="btn" data-modal-title="${i.title}" data-modal-body="${i.description}">View / Apply</button>`;
     container.appendChild(card);
   });
   bindModalButtons();
 }
 
-
-// Load role-based portal
 function loadRole(role,email){
-  navMenu.innerHTML='';tabContent.innerHTML='';let tabs=[];
-  if(role==='student'){tabs=studentTabs; userNameDisplay.textContent=email;}
-  else if(role==='faculty'){tabs=facultyTabs; userNameDisplay.textContent=email;}
-  else {tabs=industryTabs; userNameDisplay.textContent=email;}
-  
+  navMenu.innerHTML='';tabContent.innerHTML='';
+  let tabs=[];
+  if(role==='student'){tabs=studentTabs; userNameDisplay.textContent = email + " (Student)";}
+  else if(role==='faculty'){tabs=facultyTabs; userNameDisplay.textContent = email + " (Faculty)";}
+  else{tabs=industryTabs; userNameDisplay.textContent = email + " (Industry)";}
+
   tabs.forEach((tab,i)=>{
     const btn=document.createElement('button');
     btn.textContent=tab.title;
@@ -213,38 +207,30 @@ function loadRole(role,email){
       document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
       btn.classList.add('active');
       tabContent.innerHTML=tab.content;
-      bindModalButtons();
-      loadCharts();
-      if(role==='student' && tab.id==='match') renderMatchmaking();
+      bindModalButtons();loadCharts();
+      if(role==='student'&&tab.id==='match')renderMatchmaking();
     };
     navMenu.appendChild(btn);
-    if(i===0){
-      tabContent.innerHTML=tab.content;
-      bindModalButtons();
-      loadCharts();
-      if(role==='student' && tab.id==='match') renderMatchmaking();
-    }
+    if(i===0){tabContent.innerHTML=tab.content;bindModalButtons();loadCharts();if(role==='student'&&tab.id==='match')renderMatchmaking();}
   });
 }
 
-// Login logic
 loginBtn.addEventListener('click',()=>{
   const email=emailInput.value.trim().toLowerCase();
   const password=passwordInput.value;
   const users={'mikasa@gmail.com':'student','levi@gmail.com':'faculty','konoha@gmail.com':'industry'};
-  if(users[email] && password==='123'){
+  if(users[email]&&password==='123'){
     loginPage.style.display='none';
     appPage.style.display='grid';
     loadRole(users[email],email);
-  }else alert('Invalid email or password');
+  } else alert('Invalid email or password');
 });
 
-// Logout
 logoutBtn.addEventListener('click',()=>{
   appPage.style.display='none';
   loginPage.style.display='flex';
-  emailInput.value=''; passwordInput.value='';
-  tabContent.innerHTML=''; navMenu.innerHTML=''; userNameDisplay.textContent='';
+  emailInput.value='';passwordInput.value='';
+  tabContent.innerHTML='';navMenu.innerHTML='';userNameDisplay.textContent='';
 });
 </script>
 </body>
